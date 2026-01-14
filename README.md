@@ -1,36 +1,129 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ระบบซื้อขายรถยนต์มือหนึ่ง-มือสอง (Frontend)
 
-## Getting Started
+ระบบเว็บแอปพลิเคชันสำหรับซื้อขายรถยนต์มือหนึ่งและมือสอง พัฒนาด้วย Next.js, TypeScript, และ Tailwind CSS
 
-First, run the development server:
+## คุณสมบัติ
 
+### สำหรับผู้ซื้อ (Customer)
+- ✅ ลงทะเบียนและเข้าสู่ระบบ
+- ✅ ค้นหาและกรองรถยนต์ตามเงื่อนไขต่างๆ
+- ✅ ดูรายละเอียดรถยนต์แบบละเอียด
+- ✅ บันทึกรายการโปรด (Favorites)
+- ✅ ส่งข้อความสอบถามผู้ขาย
+- ✅ รีวิวและให้คะแนนร้านค้า
+
+### สำหรับผู้ขาย (Dealer)
+- ✅ ลงทะเบียนร้านค้า
+- ✅ เพิ่ม/แก้ไข/ลบข้อมูลรถยนต์
+- ✅ อัปโหลดรูปภาพรถยนต์
+- ✅ ดูสถิติการเข้าชมและผู้สนใจ
+- ✅ ดูและตอบข้อความจากลูกค้า
+- ✅ ดูรีวิวจากลูกค้า
+
+### สำหรับผู้ดูแลระบบ (Admin)
+- ✅ จัดการผู้ใช้งานทั้งหมด
+- ✅ อนุมัติการสมัครร้านค้า
+- ✅ จัดการรายงานและเนื้อหา
+- ✅ ซ่อนหรือลบรถยนต์ที่ผิดกฎ
+
+## เทคโนโลยีที่ใช้
+
+- **Framework**: Next.js 16 (App Router)
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS
+- **Icons**: Lucide React
+- **Form Management**: React Hook Form + Zod
+- **HTTP Client**: Axios
+- **State Management**: React Context API
+
+## การติดตั้ง
+
+1. ติดตั้ง dependencies:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. สร้างไฟล์ `.env.local` และกำหนดค่า:
+```env
+NEXT_PUBLIC_API_URL=http://localhost:8080/api
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. รัน development server:
+```bash
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. เปิดเบราว์เซอร์ไปที่ [http://localhost:3000](http://localhost:3000)
 
-## Learn More
+## โครงสร้างโปรเจกต์
 
-To learn more about Next.js, take a look at the following resources:
+```
+frontend/
+├── app/                      # Next.js App Router pages
+│   ├── page.tsx             # หน้าหลัก (Home)
+│   ├── cars/                # หน้าจัดการรถยนต์
+│   │   ├── page.tsx         # รายการรถยนต์ทั้งหมด
+│   │   └── [id]/            # หน้ารายละเอียดรถยนต์
+│   ├── login/               # หน้าเข้าสู่ระบบ
+│   ├── register/            # หน้าสมัครสมาชิก
+│   ├── dealer/              # หน้าแดชบอร์ดผู้ขาย
+│   │   ├── dashboard/
+│   │   └── cars/
+│   ├── user/                # หน้าแดชบอร์ดผู้ใช้
+│   │   └── dashboard/
+│   └── admin/               # หน้าแดชบอร์ดผู้ดูแล
+│       └── dashboard/
+├── components/              # React Components
+│   ├── Navbar.tsx          # Navigation bar
+│   ├── Footer.tsx          # Footer
+│   ├── CarCard.tsx         # Card แสดงรถยนต์
+│   └── CarFilter.tsx       # Filter component
+├── contexts/               # React Contexts
+│   └── AuthContext.tsx     # Authentication context
+├── lib/                    # Utilities และ services
+│   └── api.ts              # API client
+└── types/                  # TypeScript types
+    └── index.ts            # Type definitions
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## API Endpoints
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+ระบบเชื่อมต่อกับ Backend API ที่ `NEXT_PUBLIC_API_URL`:
 
-## Deploy on Vercel
+- `/api/auth/*` - Authentication
+- `/api/cars/*` - Car management
+- `/api/dealers/*` - Dealer management
+- `/api/reviews/*` - Reviews
+- `/api/favorites/*` - Favorites
+- `/api/leads/*` - Leads/Contacts
+- `/api/admin/*` - Admin operations
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## การใช้งาน
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### การลงทะเบียนผู้ซื้อ
+1. ไปที่หน้า `/register`
+2. เลือก "ผู้ซื้อ"
+3. กรอกข้อมูลและยืนยันอีเมล
+
+### การลงทะเบียนผู้ขาย
+1. ไปที่หน้า `/register?type=dealer`
+2. กรอกข้อมูลส่วนตัวและข้อมูลร้านค้า
+3. รอการอนุมัติจากผู้ดูแลระบบ
+
+### การเพิ่มรถยนต์ (สำหรับผู้ขาย)
+1. เข้าสู่ระบบด้วยบัญชีผู้ขาย
+2. ไปที่ "แดชบอร์ด" > "รถยนต์ของฉัน"
+3. คลิก "เพิ่มรถใหม่"
+4. กรอกข้อมูลและอัปโหลดรูปภาพ
+5. คลิก "บันทึก"
+
+## Scripts
+
+- `npm run dev` - รัน development server
+- `npm run build` - Build สำหรับ production
+- `npm run start` - รัน production server
+- `npm run lint` - ตรวจสอบ code quality
+
+## License
+
+MIT
